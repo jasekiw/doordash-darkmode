@@ -76,7 +76,8 @@ See `README.md` for setup.
 - Account answers already given: non-trader (EEA declaration); free, public,
   all regions; no data collected. The public contact email is a separate
   address from the sign-in account.
-- Version 1.0.0 was submitted for review on 2026-12-09. Likely rejection risks
+- Version 1.0.1 (fixes light-gray backgrounds in the item modal) was submitted
+  for review on 2026-12-09, replacing the 1.0.0 submission. Likely rejection risks
   are trademark (DoorDash-red icon, restaurant brands in screenshots) and the
   in-depth review triggered by the host permission. Fixes if rejected:
   recolor the icon, retake screenshots, or reword the listing.

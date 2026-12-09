@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Dark Mode for DoorDash",
   "short_name": "DD Dark Mode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A dark theme for doordash.com. Not affiliated with or endorsed by DoorDash, Inc.",
   "permissions": ["storage", "scripting"],
   "host_permissions": ["*://*.doordash.com/*"],

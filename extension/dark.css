@@ -48,6 +48,14 @@ html.dd-dark .mapboxgl-canvas {
   filter: invert(1) hue-rotate(180deg) saturate(0.7) contrast(0.9);
 }
 
+/* Inline light backgrounds, tagged by content.js. */
+html.dd-dark [data-dd-dark-bg='white'] {
+  background-color: var(--usage-color-background-default, #121214) !important;
+}
+html.dd-dark [data-dd-dark-bg='gray'] {
+  background-color: var(--base-color-neutral-0, #1b1c1f) !important;
+}
+
 /* Icons that hard-code Prism's darkest neutral instead of currentColor. */
 html.dd-dark svg [fill='#191919' i],
 html.dd-dark svg [fill='#191919ff' i] {
