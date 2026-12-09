@@ -1,0 +1,16 @@
+{
+  "name": "doordash-darkmode",
+  "version": "1.0.0",
+  "description": "Chrome extension: dark theme for doordash.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "browser": "node scripts/launch.mjs",
+    "shot": "node scripts/cdp.mjs shot",
+    "reload": "node scripts/cdp.mjs reload",
+    "zip": "cd extension && zip -r ../doordash-darkmode.zip . -x '.*'"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

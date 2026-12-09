@@ -1,0 +1,260 @@
+/*
+ * DoorDash renders with the Prism design system: every color is a CSS custom
+ * property declared on `:where(.prism-theme)` elements. Re-declaring the base
+ * palette (and a few semantic tokens) with higher specificity re-skins the
+ * whole site without depending on hashed styled-components class names.
+ * The repeated class beats Prism's own scoped variants (up to 0,5,0).
+ */
+
+html.dd-dark {
+  color-scheme: dark;
+  --dd-bg: #121214;
+  --dd-surface: #1b1c1f;
+  --dd-tint-low: 13%;
+  --dd-tint-mid: 19%;
+  --dd-tint-high: 26%;
+  background-color: var(--dd-bg) !important;
+}
+
+html.dd-dark body {
+  background-color: var(--dd-bg) !important;
+  color: #f2f2f3;
+}
+
+/*
+ * Regions that are already light-on-dark (or text over photos) in the light
+ * theme: keep inverse tokens dark/light instead of letting the flip swap them.
+ */
+html.dd-dark footer,
+html.dd-dark [data-testid='lohp-hero'],
+html.dd-dark [data-testid='chat-header'] {
+  --usage-color-background-inverse-default: #1b1c1f;
+  --usage-color-background-inverse-hovered: #232428;
+  --usage-color-background-inverse-pressed: #2e3035;
+  --usage-color-text-inverse-default: #f2f2f3;
+  --usage-color-text-inverse-hovered: #e9eaeb;
+  --usage-color-text-inverse-pressed: #dedfe1;
+  --usage-color-text-inverse-subdued-default: #aeb0b4;
+  --usage-color-text-inverse-subdued-hovered: #babcbf;
+  --usage-color-text-inverse-subdued-pressed: #c6c7ca;
+  --usage-color-icon-inverse-default: #f2f2f3;
+  --usage-color-icon-inverse-hovered: #e9eaeb;
+  --usage-color-icon-inverse-pressed: #dedfe1;
+}
+
+/* Map tiles are drawn on a canvas; invert only the canvas so DOM markers keep their colors. */
+html.dd-dark .mapboxgl-canvas {
+  filter: invert(1) hue-rotate(180deg) saturate(0.7) contrast(0.9);
+}
+
+/* Icons that hard-code Prism's darkest neutral instead of currentColor. */
+html.dd-dark svg [fill='#191919' i],
+html.dd-dark svg [fill='#191919ff' i] {
+  fill: currentColor;
+}
+html.dd-dark svg [stroke='#191919' i],
+html.dd-dark svg [stroke='#191919ff' i] {
+  stroke: currentColor;
+}
+
+html.dd-dark,
+html.dd-dark .prism-theme.prism-theme.prism-theme.prism-theme.prism-theme {
+  /* Neutral scale, flipped: 0 is now a dark surface, 100 is now light text. */
+  --base-color-white: #121214ff;
+  --base-color-neutral-0: #1b1c1fff;
+  --base-color-neutral-5: #232428ff;
+  --base-color-neutral-10: #2e3035ff;
+  --base-color-neutral-15: #36383dff;
+  --base-color-neutral-20: #3f4146ff;
+  --base-color-neutral-25: #484a50ff;
+  --base-color-neutral-30: #55575dff;
+  --base-color-neutral-35: #606268ff;
+  --base-color-neutral-40: #6b6d73ff;
+  --base-color-neutral-45: #76787eff;
+  --base-color-neutral-50: #818389ff;
+  --base-color-neutral-55: #8c8e93ff;
+  --base-color-neutral-60: #97999eff;
+  --base-color-neutral-65: #a3a5a9ff;
+  --base-color-neutral-70: #aeb0b4ff;
+  --base-color-neutral-75: #babcbfff;
+  --base-color-neutral-80: #c6c7caff;
+  --base-color-neutral-85: #d2d3d5ff;
+  --base-color-neutral-90: #dedfe1ff;
+  --base-color-neutral-95: #e9eaebff;
+  --base-color-neutral-100: #f2f2f3ff;
+
+  --base-color-cool-neutral-0: #1b1d22ff;
+  --base-color-cool-neutral-5: #24272dff;
+  --base-color-cool-neutral-10: #2f3239ff;
+  --base-color-cool-neutral-20: #3b3e45ff;
+  --base-color-cool-neutral-80: #c1c4c8ff;
+  --base-color-cool-neutral-90: #d3d6d9ff;
+  --base-color-cool-neutral-95: #e9eaecff;
+  --base-color-cool-neutral-100: #f6f7f8ff;
+
+  --base-color-mauve-0: #18192aff;
+  --base-color-mauve-5: #1d1f31ff;
+  --base-color-mauve-10: #232539ff;
+  --base-color-mauve-15: #292c42ff;
+  --base-color-mauve-20: #30334bff;
+
+  /* Near-white tints of every hue become dark tints of the same hue. */
+  --base-color-red-0: color-mix(in srgb, #eb1700 var(--dd-tint-low), var(--dd-bg));
+  --base-color-red-5: color-mix(in srgb, #eb1700 var(--dd-tint-low), var(--dd-bg));
+  --base-color-red-10: color-mix(in srgb, #eb1700 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-red-20: color-mix(in srgb, #eb1700 var(--dd-tint-high), var(--dd-bg));
+  --base-color-brand-doordash-0: color-mix(in srgb, #eb1700 var(--dd-tint-low), var(--dd-bg));
+  --base-color-brand-doordash-5: color-mix(in srgb, #eb1700 var(--dd-tint-low), var(--dd-bg));
+  --base-color-brand-doordash-10: color-mix(in srgb, #eb1700 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-brand-doordash-20: color-mix(in srgb, #eb1700 var(--dd-tint-high), var(--dd-bg));
+  --base-color-yellow-0: color-mix(in srgb, #d49400 var(--dd-tint-low), var(--dd-bg));
+  --base-color-yellow-5: color-mix(in srgb, #d49400 var(--dd-tint-low), var(--dd-bg));
+  --base-color-yellow-10: color-mix(in srgb, #d49400 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-yellow-20: color-mix(in srgb, #d49400 var(--dd-tint-high), var(--dd-bg));
+  --base-color-green-0: color-mix(in srgb, #1fa74f var(--dd-tint-low), var(--dd-bg));
+  --base-color-green-5: color-mix(in srgb, #1fa74f var(--dd-tint-low), var(--dd-bg));
+  --base-color-green-10: color-mix(in srgb, #1fa74f var(--dd-tint-mid), var(--dd-bg));
+  --base-color-green-20: color-mix(in srgb, #1fa74f var(--dd-tint-high), var(--dd-bg));
+  --base-color-teal-0: color-mix(in srgb, #2aa4a9 var(--dd-tint-low), var(--dd-bg));
+  --base-color-teal-5: color-mix(in srgb, #2aa4a9 var(--dd-tint-low), var(--dd-bg));
+  --base-color-teal-10: color-mix(in srgb, #2aa4a9 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-teal-20: color-mix(in srgb, #2aa4a9 var(--dd-tint-high), var(--dd-bg));
+  --base-color-blue-0: color-mix(in srgb, #4969f5 var(--dd-tint-low), var(--dd-bg));
+  --base-color-blue-5: color-mix(in srgb, #4969f5 var(--dd-tint-low), var(--dd-bg));
+  --base-color-blue-10: color-mix(in srgb, #4969f5 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-blue-20: color-mix(in srgb, #4969f5 var(--dd-tint-high), var(--dd-bg));
+  --base-color-pink-0: color-mix(in srgb, #df3480 var(--dd-tint-low), var(--dd-bg));
+  --base-color-pink-5: color-mix(in srgb, #df3480 var(--dd-tint-low), var(--dd-bg));
+  --base-color-pink-10: color-mix(in srgb, #df3480 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-pink-20: color-mix(in srgb, #df3480 var(--dd-tint-high), var(--dd-bg));
+  --base-color-purple-0: color-mix(in srgb, #7040e7 var(--dd-tint-low), var(--dd-bg));
+  --base-color-purple-5: color-mix(in srgb, #7040e7 var(--dd-tint-low), var(--dd-bg));
+  --base-color-purple-10: color-mix(in srgb, #7040e7 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-purple-20: color-mix(in srgb, #7040e7 var(--dd-tint-high), var(--dd-bg));
+  --base-color-amber-0: color-mix(in srgb, #f4922a var(--dd-tint-low), var(--dd-bg));
+  --base-color-amber-5: color-mix(in srgb, #f4922a var(--dd-tint-low), var(--dd-bg));
+  --base-color-amber-10: color-mix(in srgb, #f4922a var(--dd-tint-mid), var(--dd-bg));
+  --base-color-amber-20: color-mix(in srgb, #f4922a var(--dd-tint-high), var(--dd-bg));
+  --base-color-magenta-0: color-mix(in srgb, #df34ce var(--dd-tint-low), var(--dd-bg));
+  --base-color-magenta-5: color-mix(in srgb, #df34ce var(--dd-tint-low), var(--dd-bg));
+  --base-color-magenta-10: color-mix(in srgb, #df34ce var(--dd-tint-mid), var(--dd-bg));
+  --base-color-magenta-20: color-mix(in srgb, #df34ce var(--dd-tint-high), var(--dd-bg));
+  --base-color-cyan-0: color-mix(in srgb, #34afdf var(--dd-tint-low), var(--dd-bg));
+  --base-color-cyan-5: color-mix(in srgb, #34afdf var(--dd-tint-low), var(--dd-bg));
+  --base-color-cyan-10: color-mix(in srgb, #34afdf var(--dd-tint-mid), var(--dd-bg));
+  --base-color-cyan-15: color-mix(in srgb, #34afdf var(--dd-tint-mid), var(--dd-bg));
+  --base-color-cyan-20: color-mix(in srgb, #34afdf var(--dd-tint-high), var(--dd-bg));
+  --base-color-indigo-0: color-mix(in srgb, #7f84f0 var(--dd-tint-low), var(--dd-bg));
+  --base-color-indigo-5: color-mix(in srgb, #7f84f0 var(--dd-tint-low), var(--dd-bg));
+  --base-color-indigo-10: color-mix(in srgb, #7f84f0 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-indigo-20: color-mix(in srgb, #7f84f0 var(--dd-tint-high), var(--dd-bg));
+  --base-color-orange-0: color-mix(in srgb, #f59e3c var(--dd-tint-low), var(--dd-bg));
+  --base-color-orange-5: color-mix(in srgb, #f59e3c var(--dd-tint-low), var(--dd-bg));
+  --base-color-orange-10: color-mix(in srgb, #f59e3c var(--dd-tint-mid), var(--dd-bg));
+  --base-color-orange-20: color-mix(in srgb, #f59e3c var(--dd-tint-high), var(--dd-bg));
+  --base-color-warm-red-0: color-mix(in srgb, #f7733a var(--dd-tint-low), var(--dd-bg));
+  --base-color-warm-red-5: color-mix(in srgb, #f7733a var(--dd-tint-low), var(--dd-bg));
+  --base-color-warm-red-10: color-mix(in srgb, #f7733a var(--dd-tint-mid), var(--dd-bg));
+  --base-color-warm-green-0: color-mix(in srgb, #769b25 var(--dd-tint-low), var(--dd-bg));
+  --base-color-warm-green-5: color-mix(in srgb, #769b25 var(--dd-tint-low), var(--dd-bg));
+  --base-color-warm-green-10: color-mix(in srgb, #769b25 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-cool-green-0: color-mix(in srgb, #1ba69c var(--dd-tint-low), var(--dd-bg));
+  --base-color-cool-green-5: color-mix(in srgb, #1ba69c var(--dd-tint-low), var(--dd-bg));
+  --base-color-cool-green-10: color-mix(in srgb, #1ba69c var(--dd-tint-mid), var(--dd-bg));
+  --base-color-brand-internal-tools-0: color-mix(in srgb, #03aa72 var(--dd-tint-low), var(--dd-bg));
+  --base-color-brand-internal-tools-5: color-mix(in srgb, #03aa72 var(--dd-tint-low), var(--dd-bg));
+  --base-color-brand-internal-tools-10: color-mix(in srgb, #03aa72 var(--dd-tint-mid), var(--dd-bg));
+  --base-color-brand-wolt-0: color-mix(in srgb, #00a9cc var(--dd-tint-low), var(--dd-bg));
+  --base-color-brand-wolt-5: color-mix(in srgb, #00a9cc var(--dd-tint-low), var(--dd-bg));
+  --base-color-brand-wolt-10: color-mix(in srgb, #00a9cc var(--dd-tint-mid), var(--dd-bg));
+  --base-color-brand-sevenrooms-0: color-mix(in srgb, #4389bd var(--dd-tint-low), var(--dd-bg));
+  --base-color-brand-sevenrooms-5: color-mix(in srgb, #4389bd var(--dd-tint-low), var(--dd-bg));
+  --base-color-brand-sevenrooms-10: color-mix(in srgb, #4389bd var(--dd-tint-mid), var(--dd-bg));
+
+  /* Hard-coded light values in Prism's semantic layer. */
+  --usage-color-border-default: #2e3035ff;
+  --usage-color-border-focused: #f2f2f3a8;
+  --usage-color-border-inverse-focused: #121214a8;
+  --usage-color-overlay: #000000b3;
+  --usage-color-transparent-hovered: #ffffff12;
+  --usage-color-transparent-pressed: #ffffff1f;
+  --usage-color-media-overlay-hovered: #ffffff14;
+  --usage-color-media-overlay-pressed: #ffffff1f;
+  --usage-color-media-overlay-disabled: #121214cc;
+  --usage-color-opacity-default: #f2f2f3b2;
+  --usage-color-opacity-hovered: #f2f2f3cc;
+  --usage-color-opacity-pressed: #f2f2f3e5;
+  --usage-color-icon-opacity-subdued-default: #f2f2f336;
+  --usage-color-translucent-default: #12121480;
+  --usage-color-translucent-hovered: #12121499;
+  --usage-color-translucent-pressed: #121214b2;
+  --usage-color-map-base-gradient-to-bottom: linear-gradient(to bottom, #12121400 0%, #121214ff 100%);
+
+  /* Elevated surfaces (modals, menus, cards) sit a step above the page. */
+  --usage-color-background-elevated-default: #1e1f23ff;
+  --usage-color-background-elevated-hovered: #26272cff;
+  --usage-color-background-elevated-pressed: #2e3035ff;
+
+  /* Content that sits on brand color or imagery stays white. */
+  --usage-color-action-primary-text-default: #ffffff;
+  --usage-color-action-primary-text-hovered: #ffffff;
+  --usage-color-action-primary-text-pressed: #ffffff;
+  --usage-color-map-text-default: #ffffff;
+  --usage-color-map-text-inverse: #ffffff;
+  --usage-color-map-text-emphasis: #ffffff;
+  --usage-color-map-text-subdued: #ffffff;
+  --comp-color-button-primary-icon-default: #ffffff;
+  --comp-color-button-primary-icon-hovered: #ffffff;
+  --comp-color-button-primary-icon-pressed: #ffffff;
+  --comp-color-canvas-action-primary-text-default: #ffffff;
+  --comp-color-canvas-action-primary-text-hovered: #ffffff;
+  --comp-color-canvas-action-primary-text-pressed: #ffffff;
+  --comp-color-button-destructive-text-default: #ffffff;
+  --comp-color-button-destructive-text-hovered: #ffffff;
+  --comp-color-button-destructive-text-pressed: #ffffff;
+  --comp-color-button-destructive-icon-default: #ffffff;
+  --comp-color-button-destructive-icon-hovered: #ffffff;
+  --comp-color-button-destructive-icon-pressed: #ffffff;
+  --comp-color-tag-text-emphasis-negative: #ffffff;
+  --comp-color-tag-text-emphasis-warning: #ffffff;
+  --comp-color-tag-text-emphasis-positive: #ffffff;
+  --comp-color-tag-text-emphasis-highlight: #ffffff;
+  --comp-color-tag-icon-emphasis-negative: #ffffff;
+  --comp-color-tag-icon-emphasis-warning: #ffffff;
+  --comp-color-tag-icon-emphasis-positive: #ffffff;
+  --comp-color-tag-icon-emphasis-highlight: #ffffff;
+  --comp-color-avatar-text-default: #ffffff;
+
+  /* Semantic text colors need to be lighter to stay readable on dark. */
+  --usage-color-text-link-default: var(--base-color-blue-40);
+  --usage-color-text-link-hovered: var(--base-color-blue-30);
+  --usage-color-text-link-pressed: var(--base-color-blue-50);
+  --usage-color-negative-default: var(--base-color-red-40);
+  --usage-color-negative-hovered: var(--base-color-red-30);
+  --usage-color-negative-pressed: var(--base-color-red-50);
+  --usage-color-negative-strong-default: var(--base-color-red-30);
+  --usage-color-negative-strong-hovered: #fec7bdff;
+  --usage-color-negative-strong-pressed: var(--base-color-red-40);
+  --usage-color-deal-default: var(--base-color-red-40);
+  --usage-color-deal-hovered: var(--base-color-red-30);
+  --usage-color-deal-pressed: var(--base-color-red-50);
+  --usage-color-warning-default: var(--base-color-yellow-40);
+  --usage-color-warning-hovered: var(--base-color-yellow-30);
+  --usage-color-warning-pressed: var(--base-color-yellow-50);
+  --usage-color-warning-strong-default: var(--base-color-yellow-30);
+  --usage-color-warning-strong-hovered: #ffe591ff;
+  --usage-color-warning-strong-pressed: var(--base-color-yellow-40);
+  --usage-color-positive-default: var(--base-color-green-40);
+  --usage-color-positive-hovered: var(--base-color-green-30);
+  --usage-color-positive-pressed: var(--base-color-green-50);
+  --usage-color-positive-strong-default: var(--base-color-green-30);
+  --usage-color-positive-strong-hovered: #a9e9c1ff;
+  --usage-color-positive-strong-pressed: var(--base-color-green-40);
+  --usage-color-dashpass-strong-default: #b89efbff;
+  --usage-color-membership-text-default: #b89efbff;
+  --usage-color-membership-text-hovered: #d5c4ffff;
+  --usage-color-membership-text-pressed: var(--base-color-purple-30);
+  --usage-color-membership-text-strong-default: #b89efbff;
+  --usage-color-membership-text-strong-hovered: #d5c4ffff;
+  --usage-color-membership-text-strong-pressed: var(--base-color-purple-30);
+}
