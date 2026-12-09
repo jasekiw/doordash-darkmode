@@ -79,4 +79,4 @@ DoorDash draws its order-tracking route on a map canvas that CSS can't recolor. 
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** a public URL for `PRIVACY.md` (see repo root).
+**Privacy policy URL:** https://github.com/jasekiw/doordash-darkmode/blob/master/PRIVACY.md
