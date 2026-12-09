@@ -8,7 +8,8 @@
     "browser": "node scripts/launch.mjs",
     "shot": "node scripts/cdp.mjs shot",
     "reload": "node scripts/cdp.mjs reload",
-    "zip": "cd extension && zip -r ../doordash-darkmode.zip . -x '.*'"
+    "zip": "mkdir -p dist && rm -f dist/dark-mode-for-doordash.zip && cd extension && zip -r ../dist/dark-mode-for-doordash.zip . -x '.*'",
+    "store-assets": "node scripts/store-assets.mjs"
   },
   "devDependencies": {
     "playwright": "^1.65.2"

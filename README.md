@@ -1,6 +1,7 @@
-# DoorDash Dark Mode
+# Dark Mode for DoorDash
 
-A Manifest V3 Chrome extension that gives doordash.com a dark theme.
+A Manifest V3 Chrome extension that gives doordash.com a dark theme. Not
+affiliated with or endorsed by DoorDash, Inc.
 
 DoorDash's UI is built on its Prism design system, where every color is a CSS
 custom property on `.prism-theme` elements. `extension/dark.css` re-declares
@@ -38,3 +39,14 @@ node scripts/cdp.mjs shot store https://www.doordash.com/store/...  # screenshot
 FULL=1 node scripts/cdp.mjs shot home               # full-page screenshot
 node scripts/cdp.mjs eval "document.title"
 ```
+
+## Publishing to the Chrome Web Store
+
+```bash
+npm run zip              # dist/dark-mode-for-doordash.zip
+npm run store-assets     # store/*.png screenshots + promo tile (needs the dev browser)
+```
+
+Listing copy, permission justifications, and privacy answers are in
+`store/listing.md`; the privacy policy is `PRIVACY.md`. Bump `version` in
+`extension/manifest.json` for every upload.

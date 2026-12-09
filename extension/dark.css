@@ -27,6 +27,7 @@ html.dd-dark body {
  */
 html.dd-dark footer,
 html.dd-dark [data-testid='lohp-hero'],
+html.dd-dark [data-testid='store-page-header'],
 html.dd-dark [data-testid='chat-header'] {
   --usage-color-background-inverse-default: #1b1c1f;
   --usage-color-background-inverse-hovered: #232428;
