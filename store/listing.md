@@ -12,6 +12,8 @@ A dark theme for doordash.com. Not affiliated with or endorsed by DoorDash, Inc.
 
 **Category:** Accessibility
 
+**Support URL:** https://github.com/jasekiw/doordash-darkmode/issues
+
 **Language:** English
 
 **Description:**
@@ -19,7 +21,7 @@ A dark theme for doordash.com. Not affiliated with or endorsed by DoorDash, Inc.
 ```
 Dark Mode for DoorDash gives doordash.com a polished dark theme that's easy on the eyes, especially when you're ordering late at night.
 
-Instead of crudely inverting the page, it re-colors DoorDash's own design system, so menus, buttons, dialogs, the cart, checkout, account pages, and order tracking all look like they were designed dark from the start. Food photos and brand colors stay true to life.
+Instead of crudely inverting the page, it re-colors the site's own design system, so menus, buttons, dialogs, the cart, account pages, and order tracking all look like they were designed dark from the start. Food photos and brand colors stay true to life.
 
 Features
 • Dark home feed, search results, store pages, menus, and item options
@@ -28,7 +30,7 @@ Features
 • One-click on/off toggle from the toolbar button
 • No account, no tracking, no data collection; it only changes how doordash.com looks
 
-Dark Mode for DoorDash is an independent project and is not affiliated with, endorsed by, or sponsored by DoorDash, Inc. "DoorDash" is a trademark of DoorDash, Inc.
+This is an independent project, not affiliated with, endorsed by, or sponsored by DoorDash, Inc.
 ```
 
 **Graphic assets:**
